@@ -1,11 +1,29 @@
-﻿using AdventOfCode;
-
-namespace AdventOfCode.Tests;
+﻿namespace AdventOfCode.Tests;
 
 public class Day01Tests
 {
     private readonly string[] ExampleInput = """
-        example input
+        57
+        57
+        55
+        57
+        76
+        78
+        57
+        45
+        43
+        78
+        43
+        76
+        43
+        78
+        57
+        45
+        57
+        76
+        43
+        43
+        76
         """.ReplaceLineEndings("\n").Split('\n');
 
     private readonly Day01 _solver = new();
@@ -15,7 +33,7 @@ public class Day01Tests
     {
         var result = _solver.Part1(ExampleInput);
 
-        Assert.Equal(42, result);
+        Assert.Equal(186276, result);
     }
 
     [Fact]
@@ -23,6 +41,6 @@ public class Day01Tests
     {
         var result = _solver.Part2(ExampleInput);
 
-        Assert.Equal(123, result);
+        Assert.Equal(193050, result);
     }
 }
