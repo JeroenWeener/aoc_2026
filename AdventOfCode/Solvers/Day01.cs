@@ -4,41 +4,21 @@ public class Day01 : ISolver
 {
     public object Part1(string[] input)
     {
-        return CreateFrequencyDictionary(input)
-            .OrderBy(w => w.Value)
-            .Reverse()
-            .Select(w => w.Key)
-            .Take(3)
-            .Select(int.Parse)
-            .Aggregate((a, b) => a * b);
+        return input
+          .CountBy(int.Parse)
+          .OrderByDescending(idFrequency => idFrequency.Value)
+          .Select(idFrequency => idFrequency.Key)
+          .Take(3)
+          .Aggregate((product, id) => product * id);
     }
 
     public object Part2(string[] input)
     {
-        return CreateFrequencyDictionary(input)
-            .OrderBy(w => w.Value)
-            .Select(w => w.Key)
-            .Take(3)
-            .Select(int.Parse)
-            .Aggregate((a, b) => a * b);
-    }
-
-    static Dictionary<T, int> CreateFrequencyDictionary<T>(T[] items) where T : notnull
-    {
-        Dictionary<T, int> frequencies = [];
-
-        foreach (T item in items)
-        {
-            if (frequencies.ContainsKey(item))
-            {
-                frequencies[item]++;
-            }
-            else
-            {
-                frequencies[item] = 1;
-            }
-        }
-
-        return frequencies;
+        return input
+          .CountBy(int.Parse)
+          .OrderBy(idFrequency => idFrequency.Value)
+          .Select(idFrequency => idFrequency.Key)
+          .Take(3)
+          .Aggregate((product, id) => product * id);
     }
 }
