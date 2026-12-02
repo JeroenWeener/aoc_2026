@@ -1,24 +1,41 @@
 ﻿namespace AdventOfCode;
 
+using System.Numerics;
+
 public class Day01 : ISolver
 {
-    public object Part1(string[] input)
+    public object Part1(string[] input) => input
+      .ParseIds()
+      .DistinctOrderedByFrequency()
+      .Take(3)
+      .Product();
+
+    public object Part2(string[] input) => input
+      .ParseIds()
+      .DistinctOrderedByFrequency()
+      .TakeLast(3)
+      .Product();
+}
+
+file static class EnumerableExtensions
+{
+    extension(IEnumerable<string> xs)
     {
-        return input
-          .CountBy(int.Parse)
-          .OrderByDescending(idFrequency => idFrequency.Value)
-          .Select(idFrequency => idFrequency.Key)
-          .Take(3)
-          .Aggregate((product, id) => product * id);
+        public IEnumerable<int> ParseIds() => xs
+          .Select(int.Parse);
     }
 
-    public object Part2(string[] input)
+    extension<T>(IEnumerable<T> xs) where T : notnull
     {
-        return input
-          .CountBy(int.Parse)
-          .OrderBy(idFrequency => idFrequency.Value)
-          .Select(idFrequency => idFrequency.Key)
-          .Take(3)
-          .Aggregate((product, id) => product * id);
+        public IEnumerable<T> DistinctOrderedByFrequency() => xs
+          .CountBy(x => x)
+          .OrderBy(xFreq => -xFreq.Value)
+          .Select(xFreq => xFreq.Key);
+    }
+
+    extension<T>(IEnumerable<T> ns) where T : INumber<T>
+    {
+        public T Product() => ns
+          .Aggregate((product, n) => product * n);
     }
 }
