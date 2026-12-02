@@ -5,8 +5,8 @@
             "comments": "off",
             "strings": "off"
         },
-        "editor.suggestOnTriggerCharacters": false,
-        "editor.inlineSuggest.enabled": false,
+        "editor.suggestOnTriggerCharacters": true,
+        "editor.inlineSuggest.enabled": true,
         "editor.wordBasedSuggestions": "off"
     }
 }
